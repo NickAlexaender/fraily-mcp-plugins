@@ -15,10 +15,10 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 | App | How |
 |---|---|
 | Claude (web, desktop, mobile, Cowork) | Settings → Connectors → Add custom connector → paste the URL |
-| Claude Code | `claude mcp add --transport http fraily https://fraily.onrender.com/mcp`, or install the plugin from this marketplace: `/plugin marketplace add OWNER/fraily-mcp-plugins` |
+| Claude Code | `claude mcp add --transport http fraily https://fraily.onrender.com/mcp`, or install the plugin from this marketplace: `/plugin marketplace add NickAlexaender/fraily-mcp-plugins` |
 | ChatGPT | chatgpt.com/plugins → Add custom MCP server → paste the URL (Business, Enterprise, Edu; Pro read-only) |
 | Grok | grok.com/connectors → New Connector → Custom → paste the URL; Grok Build: `grok mcp add --transport http fraily <url>` |
-| Gemini CLI | `gemini extensions install https://github.com/OWNER/fraily-mcp-plugins --path gemini` (*to verify*) |
+| Gemini CLI | `gemini extensions install https://github.com/NickAlexaender/fraily-mcp-plugins --path gemini` (*to verify*) |
 | Cursor, VS Code, others | add a remote MCP server with the URL |
 
 ## What is in here
@@ -34,7 +34,7 @@ Plugins contain only the MCP connection and skills: no hooks, no scripts.
 
 ## Privacy
 
-What your assistant reads from Fraily goes to that assistant's provider (Anthropic, OpenAI, xAI, Google …) under their terms. This includes information about your contacts. You can disconnect any assistant at any time in the Fraily app. Privacy policy: *link follows*.
+What your assistant reads from Fraily goes to that assistant's provider (Anthropic, OpenAI, xAI, Google …) under their terms. This includes information about your contacts. You can disconnect any assistant at any time in the Fraily app. Privacy policy: [English](https://github.com/NickAlexaender/FRAILY-DATENSCHUTZ/blob/main/PRIVACY%20POLICY.md), [Deutsch](https://github.com/NickAlexaender/FRAILY-DATENSCHUTZ/blob/main/Datenschutz.md) (section 7, connected AI assistants).
 
 ## Deutsch
 
@@ -42,4 +42,4 @@ Fraily ist ein persönliches CRM fürs Netzwerken. Verbinde es mit Claude, ChatG
 
 ## License
 
-*Open decision.*
+[MIT](LICENSE)

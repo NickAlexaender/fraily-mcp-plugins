@@ -5,5 +5,7 @@
   "author": {
     "name": "Fraily"
   },
-  "homepage": "https://github.com/OWNER/fraily-mcp-plugins"
+  "homepage": "https://github.com/NickAlexaender/fraily-mcp-plugins",
+  "repository": "https://github.com/NickAlexaender/fraily-mcp-plugins",
+  "license": "MIT"
 }
