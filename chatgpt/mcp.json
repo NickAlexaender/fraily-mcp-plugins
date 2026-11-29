@@ -1,0 +1,5 @@
+{
+  "url": "https://fraily.onrender.com/mcp",
+  "transport": "streamable-http",
+  "auth": "oauth"
+}

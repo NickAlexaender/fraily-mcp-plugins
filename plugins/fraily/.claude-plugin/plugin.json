@@ -1,0 +1,9 @@
+{
+  "name": "fraily",
+  "version": "0.1.0",
+  "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, promises and who knows whom. Fraily runs no AI itself.",
+  "author": {
+    "name": "Fraily"
+  },
+  "homepage": "https://github.com/OWNER/fraily-mcp-plugins"
+}

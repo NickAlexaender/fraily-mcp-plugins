@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.OWNER/fraily",
+  "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, promises and who knows whom. Fraily runs no AI itself.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fraily.onrender.com/mcp"
+    }
+  ]
+}
