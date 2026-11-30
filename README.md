@@ -6,7 +6,7 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 
 ## Server
 
-- URL: `https://fraily.onrender.com/mcp` (will move to the Fraily domain)
+- URL: `https://mcp.fraily.app/mcp`
 - Sign-in: OAuth 2.1. The sign-in page shows a 6-digit code; confirm it in the Fraily app under Settings → Connected assistants.
 - Profiles: **Lite** (6 tools, about 1,800 tokens) or **Full** (20 tools plus resources, about 5,000 tokens). You choose when you confirm, and can change it later in the app.
 
@@ -15,7 +15,7 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 | App | How |
 |---|---|
 | Claude (web, desktop, mobile, Cowork) | Settings → Connectors → Add custom connector → paste the URL |
-| Claude Code | `claude mcp add --transport http fraily https://fraily.onrender.com/mcp`, or install the plugin from this marketplace: `/plugin marketplace add NickAlexaender/fraily-mcp-plugins` |
+| Claude Code | `claude mcp add --transport http fraily https://mcp.fraily.app/mcp`, or install the plugin from this marketplace: `/plugin marketplace add NickAlexaender/fraily-mcp-plugins` |
 | ChatGPT | chatgpt.com/plugins → Add custom MCP server → paste the URL (Business, Enterprise, Edu; Pro read-only) |
 | Grok | grok.com/connectors → New Connector → Custom → paste the URL; Grok Build: `grok mcp add --transport http fraily <url>` |
 | Gemini CLI | `gemini extensions install https://github.com/NickAlexaender/fraily-mcp-plugins --path gemini` (*to verify*) |

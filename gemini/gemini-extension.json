@@ -4,7 +4,7 @@
   "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, promises and who knows whom. Fraily runs no AI itself.",
   "mcpServers": {
     "fraily": {
-      "httpUrl": "https://fraily.onrender.com/mcp"
+      "httpUrl": "https://mcp.fraily.app/mcp"
     }
   },
   "contextFileName": "GEMINI.md"

@@ -2,7 +2,7 @@
   "mcpServers": {
     "fraily": {
       "type": "http",
-      "url": "https://fraily.onrender.com/mcp"
+      "url": "https://mcp.fraily.app/mcp"
     }
   }
 }
