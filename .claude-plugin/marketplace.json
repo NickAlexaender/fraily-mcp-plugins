@@ -7,7 +7,7 @@
     {
       "name": "fraily",
       "source": "./plugins/fraily",
-      "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, promises and who knows whom. Fraily runs no AI itself."
+      "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, notes, promises and who knows whom. Fraily runs no language model itself."
     }
   ]
 }
