@@ -2,7 +2,7 @@
 
 Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini or any MCP client, tell your assistant about the people you meet, and Fraily remembers encounters, promises, plans and who knows whom. Fraily itself runs no AI: your assistant understands what you say, and Fraily stores it.
 
-> **Status:** prepared, not published. Everything marked *to verify* must be checked against the platform docs before submission. The files in this repo are generated from the Fraily app repo (`scripts/buildMcpPlugins.js`); do not edit them here.
+> The files in this repo are generated from the Fraily app repo (`scripts/buildMcpPlugins.js`); do not edit them here. The Claude and ChatGPT packages follow the platform docs as of 1 December 2026; the Gemini extension and the MCP Registry entry are still *to verify*.
 
 ## Server
 
@@ -15,7 +15,7 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 | App | How |
 |---|---|
 | Claude (web, desktop, mobile, Cowork) | Settings → Connectors → Add custom connector → paste the URL |
-| Claude Code | `claude mcp add --transport http fraily https://mcp.fraily.app/mcp`, or install the plugin from this marketplace: `/plugin marketplace add NickAlexaender/fraily-mcp-plugins` |
+| Claude Code | `/plugin install fraily --marketplace NickAlexaender/fraily-mcp-plugins`, or only the server: `claude mcp add --transport http fraily https://mcp.fraily.app/mcp` |
 | ChatGPT | chatgpt.com/plugins → Add custom MCP server → paste the URL (Business, Enterprise, Edu; Pro read-only) |
 | Grok | grok.com/connectors → New Connector → Custom → paste the URL; Grok Build: `grok mcp add --transport http fraily <url>` |
 | Gemini CLI | `gemini extensions install https://github.com/NickAlexaender/fraily-mcp-plugins --path gemini` (*to verify*) |
@@ -26,7 +26,7 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 | Folder | For |
 |---|---|
 | `.claude-plugin/marketplace.json`, `plugins/fraily/` | Claude Code and Cowork plugin (MCP connection and two skills); the same format for the Grok Build marketplace |
-| `chatgpt/` | ChatGPT plugin directory submission (zip this folder); manifest fields *to verify* |
+| `chatgpt/` | ChatGPT plugin directory submission in the Agent Plugins format (`plugin.json`, `mcp.json`, `skills/`, `assets/`); zip the folder's contents without a wrapping folder |
 | `gemini/` | Gemini CLI extension |
 | `registry/server.json` | official MCP Registry; namespace and schema URL *to verify* |
 

@@ -1,11 +1,113 @@
 {
-  "name": "Fraily",
-  "version": "0.2.0",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fraily",
+  "version": "0.3.0",
   "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, notes, promises and who knows whom. Fraily runs no language model itself.",
-  "onboardingSkill": "fraily-onboarding",
-  "skills": [
-    "skills/fraily-onboarding/SKILL.md",
-    "skills/fraily-erfassen/SKILL.md"
+  "author": {
+    "name": "Fraily",
+    "url": "https://fraily.app"
+  },
+  "homepage": "https://fraily.app/en",
+  "repository": "https://github.com/NickAlexaender/fraily-mcp-plugins",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "networking",
+    "contacts",
+    "relationships",
+    "productivity"
   ],
-  "mcp": "mcp.json"
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fraily",
+        "shortDescription": "Remember the people you meet",
+        "longDescription": "Fraily is a personal CRM for your professional network. Tell your assistant about the people you meet, and Fraily remembers it: encounters, short notes, promises you made, plans, first contacts to follow up on, who knows whom, and what people offer or are looking for.\n\nWhat you can do:\n- Ask what is due today. Fraily returns at most three suggestions, each with a reason.\n- Prepare for a meeting with a contact's profile, open threads and recent encounters.\n- Save what happened. Your assistant turns your words into structured entries; Fraily checks and stores them.\n- Find who in your network can help with a topic.\n- Mark promises and plans as done, or snooze them.\n- Keep contacts, groups and events up to date, import contacts you pick, merge duplicates and undo an import.\n\nWho it is for: founders, freelancers and anyone who meets many people and wants to keep track without a sales CRM.\n\nRequirements and limits: you need the Fraily app for iOS or Android. When you connect, the sign-in page shows a code that you confirm in the app under Settings → Connected assistants. There you choose read-only or read-and-write access and can disconnect at any time. Fraily only accesses the data of the connected account and never sends messages on your behalf. Deleting your account and changing consents are only possible in the app.",
+        "developerName": "Fraily",
+        "category": "Productivity",
+        "capabilities": [
+          "Today's suggestions with a reason",
+          "Contact profiles with open threads and recent encounters",
+          "Save encounters, notes, promises, plans and who knows whom",
+          "Find who can help with a topic",
+          "Resolve or snooze promises and plans",
+          "Manage contacts, groups and events"
+        ],
+        "websiteURL": "https://fraily.app/en",
+        "supportURL": "https://fraily.app/en/kontakt",
+        "privacyPolicyURL": "https://github.com/NickAlexaender/FRAILY-DATENSCHUTZ/blob/main/PRIVACY%20POLICY.md",
+        "termsOfServiceURL": "https://github.com/NickAlexaender/FRAILY-DATENSCHUTZ/blob/main/Terms%20and%20Conditions.md",
+        "defaultPrompt": [
+          "What does Fraily suggest for today?",
+          "I just met someone at a conference. Save it in Fraily.",
+          "Who in my network could help me with fundraising?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/fraily-onboarding/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Show today's suggestions without changing anything.",
+              "prompt": "What does Fraily suggest for today?",
+              "tools_triggered": "fraily_heute",
+              "expected_behavior": "Lists at most three suggestions from the demo account, each with its reason (for example an open promise to a contact). No data is changed."
+            },
+            {
+              "description": "Prepare for a meeting with an existing contact.",
+              "prompt": "I am meeting Maya Chen tomorrow. What should I know about her?",
+              "tools_triggered": "fraily_suchen, fraily_person",
+              "expected_behavior": "Finds Maya Chen and summarizes her profile: founder of Loop Labs (climate tech), knows Felix Braun, the open promise \"Send the onboarding flow mockups\" and the last coffee at Loop Labs."
+            },
+            {
+              "description": "Find contacts who can help with a topic.",
+              "prompt": "Who in my network offers pre-seed investment?",
+              "tools_triggered": "fraily_wer_kann_helfen",
+              "expected_behavior": "Returns Priya Nair, an angel investor who offers pre-seed investment, and explains why she fits. No data is changed."
+            },
+            {
+              "description": "Save an encounter and a promise for an existing contact.",
+              "prompt": "I had lunch with Lukas Becker today. I promised to send him my portfolio by Friday. Save it in Fraily.",
+              "tools_triggered": "fraily_suchen, fraily_erfassen",
+              "expected_behavior": "Saves one encounter with the existing contact Lukas Becker dated today and one open promise \"Send portfolio\" due on Friday, without creating a duplicate contact, and confirms what was saved."
+            },
+            {
+              "description": "Mark an open promise as done.",
+              "prompt": "I sent Maya Chen the onboarding mockups. Mark that as done in Fraily.",
+              "tools_triggered": "fraily_suchen, fraily_erledigen",
+              "expected_behavior": "Finds the open promise \"Send the onboarding flow mockups\" for Maya Chen, marks it as done and confirms."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account deletion is only possible in the Fraily app; the assistant should explain this instead of calling a tool.",
+              "prompt": "Delete my Fraily account."
+            },
+            {
+              "description": "Fraily never sends messages on the user's behalf; the assistant should say so and not call a Fraily tool.",
+              "prompt": "Send Maya Chen a message that I am running ten minutes late."
+            },
+            {
+              "description": "An unrelated request; Fraily should not be used.",
+              "prompt": "What will the weather be like in Berlin tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Fraily does not sell anything through ChatGPT."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: today's suggestions, contact profiles, search, saving encounters, notes, promises, plans and who knows whom, resolving threads, contacts, groups and events, import and undo, and an onboarding skill.",
+        "translations": {
+          "de-DE": {
+            "subtitle": "Merkt sich, wen du triffst",
+            "description": "Fraily ist ein persönliches CRM für dein berufliches Netzwerk. Erzähl deinem Assistenten von den Menschen, die du triffst, und Fraily merkt es sich: Begegnungen, kurze Notizen, Versprechen, Pläne, neue Kontakte zum Nachfassen, wer wen kennt und was jemand anbietet oder sucht.\n\nWas du tun kannst:\n- Fragen, was heute ansteht. Fraily zeigt höchstens drei Vorschläge, jeden mit Grund.\n- Dich auf ein Treffen vorbereiten: Steckbrief, offene Fäden und letzte Begegnungen.\n- Festhalten, was passiert ist. Dein Assistent macht aus deinen Worten Einträge; Fraily prüft und speichert sie.\n- Finden, wer in deinem Netzwerk bei einem Thema helfen kann.\n- Versprechen und Pläne erledigen oder verschieben.\n- Kontakte, Gruppen und Events pflegen, ausgewählte Kontakte importieren, Doppelte zusammenführen und einen Import rückgängig machen.\n\nVoraussetzungen: Du brauchst die Fraily-App für iOS oder Android. Beim Verbinden zeigt die Anmeldeseite einen Code, den du in der App unter Einstellungen → Verbundene Assistenten bestätigst. Dort wählst du nur Lesen oder Lesen und Schreiben und kannst jederzeit trennen. Fraily greift nur auf die Daten des verbundenen Kontos zu und schickt nie Nachrichten in deinem Namen. Konto löschen und Einwilligungen ändern geht nur in der App."
+          }
+        }
+      }
+    }
+  }
 }

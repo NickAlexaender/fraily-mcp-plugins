@@ -3,6 +3,7 @@
   "owner": {
     "name": "Fraily"
   },
+  "description": "Fraily, the personal networking CRM, for Claude Code and Cowork.",
   "plugins": [
     {
       "name": "fraily",

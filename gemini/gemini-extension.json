@@ -1,6 +1,6 @@
 {
   "name": "fraily",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, notes, promises and who knows whom. Fraily runs no language model itself.",
   "mcpServers": {
     "fraily": {

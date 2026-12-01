@@ -1,5 +1,9 @@
 {
-  "url": "https://mcp.fraily.app/mcp",
-  "transport": "streamable-http",
-  "auth": "oauth"
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "fraily": {
+      "type": "streamable-http",
+      "url": "https://mcp.fraily.app/mcp"
+    }
+  }
 }
