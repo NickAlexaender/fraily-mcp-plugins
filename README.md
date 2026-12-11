@@ -2,7 +2,7 @@
 
 Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini or any MCP client, tell your assistant about the people you meet, and Fraily remembers encounters, promises, plans and who knows whom. Fraily itself runs no AI: your assistant understands what you say, and Fraily stores it.
 
-> The files in this repo are generated from the Fraily app repo (`scripts/buildMcpPlugins.js`); do not edit them here. The Claude and ChatGPT packages follow the platform docs as of 1 December 2026; the Gemini extension and the MCP Registry entry are still *to verify*.
+> The files in this repo are generated from the Fraily app repo (`scripts/buildMcpPlugins.js`); do not edit them here. The Claude and ChatGPT packages follow the platform docs as of 1 December 2026, the MCP Registry entry as of 11 December 2026; the Gemini extension is still *to verify*.
 
 ## Server
 
@@ -28,7 +28,7 @@ Fraily is a personal networking CRM. Connect it to Claude, ChatGPT, Grok, Gemini
 | `.claude-plugin/marketplace.json`, `plugins/fraily/` | Claude Code and Cowork plugin (MCP connection and two skills); the same format for the Grok Build marketplace |
 | `chatgpt/` | ChatGPT plugin directory submission in the Agent Plugins format (`plugin.json`, `mcp.json`, `skills/`, `assets/`); zip the folder's contents without a wrapping folder |
 | `gemini/` | Gemini CLI extension |
-| `registry/server.json` | official MCP Registry; namespace and schema URL *to verify* |
+| `registry/server.json` | official MCP Registry as `io.github.NickAlexaender/fraily` (checked with the registry's validator) |
 
 Plugins contain only the MCP connection and skills: no hooks, no scripts.
 

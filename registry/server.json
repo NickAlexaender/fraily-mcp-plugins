@@ -1,8 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NickAlexaender/fraily",
-  "description": "Your personal networking CRM: tell your AI about people you meet, and Fraily remembers encounters, notes, promises and who knows whom. Fraily runs no language model itself.",
+  "title": "Fraily",
+  "description": "Personal networking CRM: remember the people you meet, encounters, promises and who knows whom.",
   "version": "0.3.0",
+  "websiteUrl": "https://fraily.app",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/NickAlexaender/fraily-mcp-plugins/main/chatgpt/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/NickAlexaender/fraily-mcp-plugins",
     "source": "github"
